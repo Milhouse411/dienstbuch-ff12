@@ -1,0 +1,9 @@
+server:
+  port: 8080
+
+ff12:
+  sync:
+    url: https://192.168.178.10/ff12/daten.json   # interne/VPN-URL
+    username: admin
+    password: geheim
+    admin-pin: "1234"

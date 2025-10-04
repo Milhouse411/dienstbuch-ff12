@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Dienstbuch FF12</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, Segoe UI, Roboto, Arial, sans-serif; margin: 2rem; }
+    input, button { font-size: 1rem; padding: .5rem .75rem; }
+    button { cursor: pointer; margin-right: .5rem; }
+    pre { background: #f6f8fa; padding: 1rem; border-radius: .5rem; overflow: auto; }
+    .row { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  </style>
+</head>
+<body>
+  <h1>Admin Sync</h1>
+  <div class="row">
+    <input type="password" id="adminPin" placeholder="Admin PIN" />
+    <button onclick="syncDownload()">Download</button>
+    <button onclick="syncUpload()">Upload</button>
+    <button onclick="health()">Health</button>
+  </div>
+  <pre id="log">Bereit.</pre>
+<script>
+async function syncDownload() {
+  log("Lade herunter …");
+  const pin = pinVal();
+  const res = await fetch("/api/admin/sync/download?pin=" + encodeURIComponent(pin), { method: "POST" });
+  const txt = await res.text();
+  log(msg(res.status, txt));
+}
+async function syncUpload() {
+  log("Lade hoch …");
+  const pin = pinVal();
+  const res = await fetch("/api/admin/sync/upload?pin=" + encodeURIComponent(pin), { method: "POST" });
+  const txt = await res.text();
+  log(msg(res.status, txt));
+}
+async function health() {
+  const res = await fetch("/api/admin/health");
+  const txt = await res.text();
+  log(msg(res.status, txt));
+}
+function pinVal(){ return document.getElementById("adminPin").value || ""; }
+function log(s){ document.getElementById("log").textContent = s; }
+function msg(code, body){ return "HTTP " + code + "\n\n" + body; }
+</script>
+</body>
+</html>
